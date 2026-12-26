@@ -1,0 +1,818 @@
+/* ============================================================
+   Lista Dinâmica de Clientes de Coleta — folha de estilos única
+   Identidade: azul + amarelo,
+   fundo claro, cartões brancos e foco em leitura rápida
+   no celular durante a rota.
+   ============================================================ */
+
+:root {
+  --azul: #004b8d;
+  --azul-escuro: #003a6e;
+  --azul-claro: #e8f1f9;
+  --amarelo: #ffc72c;
+  --amarelo-hover: #ffcf4d;
+  --fundo: #eef3f8;
+  --cartao: #ffffff;
+  --texto: #16283a;
+  --texto-suave: #5b6b7c;
+  --borda: #d7e1ec;
+  --verde: #1e7d4f;
+  --vermelho: #c0392b;
+  --raio: 16px;
+  --sombra: 0 2px 6px rgba(0, 58, 110, 0.06), 0 10px 28px rgba(0, 58, 110, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+a { color: var(--azul); }
+
+:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   BARRA SUPERIOR / MARCA
+   ============================================================ */
+.topbar {
+  background: linear-gradient(120deg, var(--azul-escuro), var(--azul) 65%);
+  border-bottom: 4px solid var(--amarelo);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 18px rgba(0, 58, 110, 0.25);
+}
+
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+
+.brand-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.brand-sub {
+  font-size: 0.8rem;
+  color: #cfe2f2;
+  font-weight: 500;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.btn-nav:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-nav.primary {
+  background: var(--amarelo);
+  border-color: var(--amarelo);
+  color: var(--azul-escuro);
+}
+
+.btn-nav.primary:hover { background: var(--amarelo-hover); }
+
+/* ============================================================
+   CONTEÚDO
+   ============================================================ */
+.container {
+  width: calc(100% - 32px);
+  max-width: 1040px;
+  margin: 28px auto 8px;
+  flex: 1;
+}
+
+.container.narrow { max-width: 560px; }
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.page-head h1 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--azul-escuro);
+  letter-spacing: -0.3px;
+}
+
+.page-head p {
+  color: var(--texto-suave);
+  margin-top: 4px;
+  font-size: 0.98rem;
+}
+
+.card {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 24px;
+}
+
+/* Botão de ação principal fora da barra (ex.: + Nova Coleta) */
+.add-route-button,
+.new-coleta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--amarelo);
+  color: var(--azul-escuro) !important;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(255, 199, 44, 0.45);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.add-route-button:hover,
+.new-coleta-btn:hover {
+  background: var(--amarelo-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 199, 44, 0.55);
+}
+
+.add-route-button:active,
+.new-coleta-btn:active { transform: translateY(0); }
+
+/* ============================================================
+   ABAS DE MOTORISTA (controle segmentado)
+   ============================================================ */
+.tabs {
+  display: flex;
+  gap: 6px;
+  background: #dbe7f3;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 5px;
+  margin-bottom: 18px;
+}
+
+.tab-button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--azul-escuro);
+  padding: 11px 20px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: inherit;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.tab-button:hover { background: rgba(255, 255, 255, 0.65); }
+
+.tab-button.active {
+  background: var(--azul);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0, 75, 141, 0.35);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.tab-content h2,
+.list-header h2 {
+  color: var(--azul-escuro);
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+/* ============================================================
+   BUSCA
+   ============================================================ */
+.search-container {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.search-container svg {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--texto-suave);
+  pointer-events: none;
+}
+
+.campo-pesquisa,
+#searchInput {
+  width: 100%;
+  padding: 15px 20px 15px 50px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--cartao);
+  border: 1.5px solid var(--borda);
+  border-radius: 999px;
+  color: var(--texto);
+  outline: none;
+  box-shadow: var(--sombra);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo-pesquisa::placeholder { color: #93a5b8; }
+
+.campo-pesquisa:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 4px rgba(255, 199, 44, 0.45);
+}
+
+/* ============================================================
+   ITENS DE COLETA
+   ============================================================ */
+#lista-motorista1,
+#lista-motorista2,
+#coletasList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coleta-item {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-left: 5px solid var(--amarelo);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 1px 4px rgba(0, 58, 110, 0.05);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.coleta-item:hover {
+  border-color: #b9cfe4;
+  border-left-color: var(--azul);
+  box-shadow: var(--sombra);
+  transform: translateY(-1px);
+}
+
+.coleta-item input[type="checkbox"] { display: none; }
+
+.coleta-text {
+  flex: 1 1 240px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--texto);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.coleta-info { flex: 1 1 240px; min-width: 0; }
+
+.coleta-empresa {
+  font-weight: 800;
+  color: var(--azul-escuro);
+  font-size: 1.02rem;
+  word-break: break-word;
+}
+
+.coleta-endereco {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+  margin-top: 3px;
+  word-break: break-word;
+}
+
+.coleta-qtd {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--azul-escuro);
+  background: var(--azul-claro);
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+.coleta-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.copy-button,
+.edit-button,
+.edit-btn,
+.delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  min-width: 104px;
+  transition: background 0.2s, color 0.2s, transform 0.12s;
+}
+
+.copy-button {
+  background: var(--azul);
+  border: 1.5px solid var(--azul);
+  color: #fff;
+}
+
+.copy-button:hover { background: var(--azul-escuro); }
+.copy-button:active { transform: scale(0.96); }
+
+.copy-button.copied {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
+}
+
+.edit-button,
+.edit-btn {
+  background: #fff;
+  border: 1.5px solid var(--azul);
+  color: var(--azul);
+}
+
+.edit-button:hover,
+.edit-btn:hover { background: var(--azul-claro); }
+
+.delete-btn {
+  background: #fff;
+  border: 1.5px solid #e3a49c;
+  color: var(--vermelho);
+}
+
+.delete-btn:hover { background: #fdecea; }
+
+.empty-message,
+.no-results {
+  text-align: center;
+  color: var(--texto-suave);
+  padding: 36px 16px;
+  background: var(--cartao);
+  border: 1.5px dashed var(--borda);
+  border-radius: var(--raio);
+  font-size: 1rem;
+}
+
+/* ============================================================
+   BARRA DE FILTROS (página de coletas do dia)
+   ============================================================ */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.date-filter label {
+  color: var(--azul-escuro);
+  font-weight: 700;
+  margin: 0;
+}
+
+.toolbar .date-filter input[type="date"] {
+  width: auto;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   FORMULÁRIOS
+   ============================================================ */
+.form-group { margin-bottom: 18px; }
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--azul-escuro);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+select,
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"] {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--borda);
+  background: #fbfdff;
+  color: var(--texto);
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+select:focus,
+textarea:focus,
+input:focus {
+  border-color: var(--azul);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 199, 44, 0.45);
+}
+
+input[readonly] {
+  background: var(--azul-claro);
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+.btn-primary,
+.btn-save {
+  width: 100%;
+  background: var(--azul);
+  color: #fff;
+  font-weight: 800;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+  margin-top: 6px;
+  box-shadow: 0 4px 14px rgba(0, 75, 141, 0.3);
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover,
+.btn-save:hover {
+  background: var(--azul-escuro);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active,
+.btn-save:active { transform: translateY(0); }
+
+.btn-danger {
+  width: 100%;
+  background: #fff;
+  color: var(--vermelho);
+  font-weight: 800;
+  padding: 13px 24px;
+  border: 1.5px solid #e3a49c;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+  margin-top: 12px;
+  transition: background 0.2s;
+}
+
+.btn-danger:hover { background: #fdecea; }
+
+button:disabled {
+  background: #c3d2e0 !important;
+  border-color: #c3d2e0 !important;
+  color: #71869b !important;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none !important;
+}
+
+#status {
+  margin-top: 16px;
+  text-align: center;
+  font-weight: 700;
+  min-height: 1.5em;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ============================================================
+   LOGIN
+   ============================================================ */
+.login-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 8px;
+  background:
+    radial-gradient(560px 320px at 85% -60px, rgba(255, 199, 44, 0.35), transparent 65%),
+    radial-gradient(640px 380px at -120px 110%, rgba(0, 75, 141, 0.18), transparent 65%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-top: 6px solid var(--amarelo);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  padding: 34px 30px 26px;
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.login-brand .brand-mark {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 12px;
+}
+
+.login-brand h1 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--azul-escuro);
+  line-height: 1.2;
+}
+
+.login-brand p {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  margin-top: 5px;
+}
+
+.demo-notice {
+  background: var(--azul-claro);
+  border: 1px dashed var(--azul);
+  color: var(--azul-escuro);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.login-card .msg {
+  margin-top: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+  min-height: 1.4em;
+  color: var(--vermelho);
+}
+
+/* ============================================================
+   MODAL (nova / editar coleta do dia)
+   ============================================================ */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 32, 61, 0.55);
+  backdrop-filter: blur(3px);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 20px;
+  border-top: 6px solid var(--amarelo);
+  box-shadow: 0 24px 60px rgba(0, 32, 61, 0.35);
+  padding: 28px;
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.modal-content h3 {
+  color: var(--azul-escuro);
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal-buttons .btn-save {
+  width: auto;
+  margin-top: 0;
+  padding: 12px 28px;
+}
+
+.btn-cancel {
+  background: var(--azul-claro);
+  color: var(--azul-escuro);
+  font-weight: 700;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: background 0.2s;
+}
+
+.btn-cancel:hover { background: #d5e5f4; }
+
+/* ============================================================
+   RODAPÉ
+   ============================================================ */
+.site-footer {
+  margin-top: 36px;
+  padding: 22px 16px 26px;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  border-top: 1px solid var(--borda);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.site-footer a {
+  color: var(--azul);
+  font-weight: 800;
+  text-decoration: none;
+  border-bottom: 2px solid var(--amarelo);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.site-footer a:hover {
+  color: var(--azul-escuro);
+  border-bottom-color: var(--azul);
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+@media (max-width: 720px) {
+  .topbar-inner { padding: 10px 14px; }
+  .brand-name { font-size: 1.08rem; }
+  .brand-sub { font-size: 0.74rem; }
+  .brand-mark { width: 38px; height: 38px; }
+
+  .nav-actions { width: 100%; }
+  .btn-nav {
+    flex: 1;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 0.85rem;
+  }
+
+  .container { width: calc(100% - 24px); margin-top: 20px; }
+  .page-head h1 { font-size: 1.4rem; }
+  .card { padding: 18px; }
+
+  .coleta-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 15px;
+  }
+
+  /* na coluna, o flex-basis horizontal viraria altura: desliga */
+  .coleta-text,
+  .coleta-info { flex: none; }
+
+  .coleta-actions { justify-content: stretch; }
+
+  .copy-button,
+  .edit-button,
+  .edit-btn,
+  .delete-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 12px;
+  }
+
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .date-filter { justify-content: space-between; }
+  .new-coleta-btn { justify-content: center; width: 100%; }
+
+  .modal-content { padding: 22px 18px; }
+  .modal-buttons { flex-direction: column-reverse; }
+  .modal-buttons .btn-save,
+  .btn-cancel { width: 100%; }
+
+  .login-card { padding: 28px 22px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* Impressão da lista de rotas: só o conteúdo, sem navegação */
+@media print {
+  .topbar,
+  .nav-actions,
+  .search-container,
+  .tabs,
+  .coleta-actions,
+  .site-footer { display: none !important; }
+
+  body { background: #fff; }
+  .container { width: 100%; margin: 0; }
+  .coleta-item { box-shadow: none; break-inside: avoid; }
+}

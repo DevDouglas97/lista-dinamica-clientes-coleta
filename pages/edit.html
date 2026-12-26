@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar Coleta — Lista Dinâmica de Clientes de Coleta</title>
+  <meta name="description" content="Edição de cliente de coleta na lista dinâmica.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="rotas.html">
+        <img class="brand-mark" src="../assets/logo.svg" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Lista Dinâmica de Clientes de Coleta</span>
+          <span class="brand-sub">Edição de rota</span>
+        </span>
+      </a>
+      <nav class="nav-actions" aria-label="Ações">
+        <a href="coletas.html" class="btn-nav">Coletas do Dia</a>
+        <a href="rotas.html" class="btn-nav primary">Lista de Rotas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <div class="page-head">
+      <div>
+        <h1>Editar coleta</h1>
+        <p>Atualize os dados do ponto de coleta ou exclua a rota.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="formFields">
+        <div class="form-group">
+          <label for="coletaId">ID da coleta</label>
+          <input type="text" id="coletaId" readonly>
+        </div>
+        <div class="form-group">
+          <label for="motorista">Motorista</label>
+          <select id="motorista">
+            <option value="motorista1">Motorista 1</option>
+            <option value="motorista2">Motorista 2</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="empresa">Nome da empresa</label>
+          <input type="text" id="empresa" placeholder="Ex: EMPRESA X">
+        </div>
+        <div class="form-group">
+          <label for="endereco">Endereço</label>
+          <textarea id="endereco" rows="4" placeholder="Ex: RUA EXEMPLO, 100"></textarea>
+        </div>
+        <button id="btnSalvar" class="btn-primary" type="button">Salvar Alterações</button>
+        <button id="btnExcluir" class="btn-danger" type="button">Excluir Coleta</button>
+      </div>
+
+      <div id="status" role="status" aria-live="polite"></div>
+      <a href="rotas.html" class="back-link">← Voltar para a lista</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Desenvolvido por <a href="https://www.linkedin.com/in/devdouglas97/" target="_blank" rel="noopener noreferrer" title="LinkedIn de Douglas">Douglas</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/edit.js"></script>
+</body>
+</html>

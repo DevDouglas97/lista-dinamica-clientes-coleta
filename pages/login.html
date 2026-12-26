@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login — Lista Dinâmica de Clientes de Coleta</title>
+  <meta name="description" content="Acesso à Lista Dinâmica de Clientes de Coleta.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <main class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <img class="brand-mark" src="../assets/logo.svg" alt="">
+        <h1>Lista Dinâmica de Clientes de Coleta</h1>
+        <p>Entre para acessar a lista de clientes e as coletas do dia.</p>
+      </div>
+      <p class="demo-notice" id="demoNotice" hidden>
+        Modo demonstração: entre com qualquer e-mail e senha.
+        Os dados são fictícios e ficam só neste navegador.
+      </p>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="seu@exemplo.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input id="password" type="password" placeholder="Senha" autocomplete="current-password">
+      </div>
+      <button id="btnLogin" class="btn-primary" type="button">Entrar</button>
+      <div class="msg" id="message" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Desenvolvido por <a href="https://www.linkedin.com/in/devdouglas97/" target="_blank" rel="noopener noreferrer" title="LinkedIn de Douglas">Douglas</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

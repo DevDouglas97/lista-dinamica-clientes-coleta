@@ -1,0 +1,9 @@
+# Configuração local do Supabase (contém as chaves do seu projeto)
+config.js
+
+# Dependências, se um dia forem adicionadas
+node_modules/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db

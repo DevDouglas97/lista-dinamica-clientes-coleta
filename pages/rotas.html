@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotas — Lista Dinâmica de Clientes de Coleta</title>
+  <meta name="description" content="Clientes de coleta por motorista, com pesquisa dinâmica.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="rotas.html">
+        <img class="brand-mark" src="../assets/logo.svg" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Lista Dinâmica de Clientes de Coleta</span>
+          <span class="brand-sub">Rotas de coleta por motorista</span>
+        </span>
+      </a>
+      <nav class="nav-actions" aria-label="Ações">
+        <a href="coletas.html" class="btn-nav">Atribuir Coleta</a>
+        <a href="admin.html" class="btn-nav primary">+ Nova Coleta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Rotas de coleta</h1>
+        <p>Pesquise a rota desejada e copie o texto rapidamente.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Motorista">
+      <button class="tab-button active" data-tab="motorista1" type="button">Motorista 1</button>
+      <button class="tab-button" data-tab="motorista2" type="button">Motorista 2</button>
+    </div>
+
+    <div class="search-container">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input type="text" id="searchInput" placeholder="Pesquisar empresa ou endereço..." class="campo-pesquisa" aria-label="Pesquisar empresa ou endereço">
+    </div>
+
+    <section id="motorista1" class="tab-content active">
+      <h2>Clientes do Motorista 1</h2>
+      <div id="lista-motorista1"></div>
+    </section>
+
+    <section id="motorista2" class="tab-content">
+      <h2>Clientes do Motorista 2</h2>
+      <div id="lista-motorista2"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Desenvolvido por <a href="https://www.linkedin.com/in/devdouglas97/" target="_blank" rel="noopener noreferrer" title="LinkedIn de Douglas">Douglas</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/rotas.js"></script>
+</body>
+</html>

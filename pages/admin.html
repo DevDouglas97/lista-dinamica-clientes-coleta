@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastrar Coleta — Lista Dinâmica de Clientes de Coleta</title>
+  <meta name="description" content="Cadastro de novo cliente de coleta na lista dinâmica.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="rotas.html">
+        <img class="brand-mark" src="../assets/logo.svg" alt="">
+        <span class="brand-text">
+          <span class="brand-name">Lista Dinâmica de Clientes de Coleta</span>
+          <span class="brand-sub">Cadastro de rotas</span>
+        </span>
+      </a>
+      <nav class="nav-actions" aria-label="Ações">
+        <a href="coletas.html" class="btn-nav">Coletas do Dia</a>
+        <a href="rotas.html" class="btn-nav primary">Lista de Rotas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <div class="page-head">
+      <div>
+        <h1>Cadastrar coleta</h1>
+        <p>Adicione um novo ponto de coleta à rota do motorista.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="formFields">
+        <div class="form-group">
+          <label for="motorista">1. Escolha o motorista:</label>
+          <select id="motorista">
+            <option value="motorista1">Motorista 1</option>
+            <option value="motorista2">Motorista 2</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="dados">2. Dados da coleta (NOME — ENDEREÇO):</label>
+          <textarea id="dados" rows="4" placeholder="Ex: EMPRESA X — RUA EXEMPLO, 100"></textarea>
+        </div>
+        <button id="btnSalvar" class="btn-primary" type="button">Adicionar Coleta</button>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Desenvolvido por <a href="https://www.linkedin.com/in/devdouglas97/" target="_blank" rel="noopener noreferrer" title="LinkedIn de Douglas">Douglas</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

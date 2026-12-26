@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Lista Dinâmica de Clientes de Coleta">
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#ffc72c"/>
+  <path d="M13 36 C 21 36, 19 25, 27 22" fill="none" stroke="#004b8d" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+  <circle cx="13" cy="36" r="4" fill="#004b8d" stroke="#ffffff" stroke-width="2"/>
+  <path d="M33 7c4.4 0 8 3.5 8 7.9 0 5.6-8 12.1-8 12.1S25 20.5 25 14.9C25 10.5 28.6 7 33 7z" fill="#004b8d"/>
+  <circle cx="33" cy="15" r="3" fill="#ffffff"/>
+</svg>
